@@ -1,4 +1,3 @@
-import { UserService } from './user/user.service';
 import { Injectable, EventEmitter } from '@angular/core';
 import { User } from '../model/user';
 
@@ -6,25 +5,26 @@ import { User } from '../model/user';
 export class SharedService {
 
   public static instance: SharedService = null;
-  user : User;
+  user: User;
   token: string;
   showTemplate = new EventEmitter<boolean>();
 
-  constructor() { 
+  constructor() {
     return SharedService.instance = SharedService.instance || this;
   }
 
-  public static getInstance(){
-    if(this.instance == null){
+  public static getInstance() {
+    if (this.instance == null) {
       this.instance = new SharedService();
     }
     return this.instance;
   }
 
-  isLoggedIn():boolean {
-    if(this.user == null){
+  isLoggedIn(): boolean {
+    if (this.user == null) {
       return false;
     }
+// tslint:disable-next-line: triple-equals
     return this.user.email != '';
   }
 
